@@ -1,6 +1,6 @@
 # English Reading Comprehension Assessment
 **Effects of Inclusive Language on Reading Comprehension**  
-Universidad de Otavalo · Bachillerato Level
+Universidad Nacional de Chimborazo · Bachillerato Level
 
 ---
 

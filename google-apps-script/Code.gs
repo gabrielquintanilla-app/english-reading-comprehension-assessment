@@ -1,18 +1,51 @@
 /**
  * Google Apps Script – Reading Comprehension Assessment
- * Receives POST requests from the web app and appends data to a Google Sheet.
+ * Crea automáticamente un Google Sheet en Drive y guarda cada respuesta como una fila.
  *
  * SETUP:
- *  1. Open script.google.com and create a new project.
- *  2. Paste this entire file.
- *  3. Click Deploy → New deployment → Web App.
- *     - Execute as: Me
- *     - Who has access: Anyone
- *  4. Copy the Web App URL and paste it into js/app.js (SHEETS_URL constant).
+ *  1. Pega este código en script.google.com (proyecto nuevo).
+ *  2. Ejecuta la función createSpreadsheet() UNA VEZ manualmente para crear la hoja.
+ *  3. Deploy → Nueva implementación → Aplicación web
+ *     - Ejecutar como: Yo
+ *     - Quién tiene acceso: Cualquier persona
+ *  4. Copia la URL del Web App y pégala en js/app.js (constante SHEETS_URL).
  */
 
-const SHEET_NAME = 'Responses';
+const SPREADSHEET_NAME = 'RCL – Reading Comprehension Assessment Results';
+const SHEET_NAME       = 'Responses';
 
+/* ── Obtener o crear el spreadsheet ─────────────────────────── */
+function getSpreadsheet() {
+  const props = PropertiesService.getScriptProperties();
+  let ssId    = props.getProperty('SPREADSHEET_ID');
+
+  if (ssId) {
+    try {
+      return SpreadsheetApp.openById(ssId);
+    } catch (e) {
+      // ID guardado ya no existe, crear uno nuevo
+    }
+  }
+
+  // Crear nuevo spreadsheet en Drive raíz
+  const ss = SpreadsheetApp.create(SPREADSHEET_NAME);
+  props.setProperty('SPREADSHEET_ID', ss.getId());
+  Logger.log('Spreadsheet creado: ' + ss.getUrl());
+  return ss;
+}
+
+/* ── Ejecutar MANUALMENTE una sola vez para inicializar ─────── */
+function createSpreadsheet() {
+  const ss    = getSpreadsheet();
+  let   sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+  }
+  Logger.log('URL del spreadsheet: ' + ss.getUrl());
+  // Muestra la URL en el log de Apps Script (Ejecutar → Ver registros)
+}
+
+/* ── Endpoint POST (recibe datos de la app) ──────────────────── */
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
@@ -29,67 +62,73 @@ function doPost(e) {
 
 function doGet(e) {
   return ContentService
-    .createTextOutput('Reading Comprehension Assessment – endpoint active.')
+    .createTextOutput('RCL Assessment endpoint activo.')
     .setMimeType(ContentService.MimeType.TEXT);
 }
 
+/* ── Guardar fila ────────────────────────────────────────────── */
 function appendRow(data) {
-  const ss    = SpreadsheetApp.getActiveSpreadsheet();
+  const ss    = getSpreadsheet();
   let   sheet = ss.getSheetByName(SHEET_NAME);
 
-  // Create sheet and headers on first run
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
-    writeHeaders(sheet, data);
-  } else if (sheet.getLastRow() === 0) {
+  }
+
+  // Escribir encabezados si la hoja está vacía
+  if (sheet.getLastRow() === 0) {
     writeHeaders(sheet, data);
   }
 
   const keys   = Object.keys(data);
-  const values = keys.map(k => data[k] !== undefined && data[k] !== null ? data[k] : '');
+  const values = keys.map(k => (data[k] !== undefined && data[k] !== null) ? data[k] : '');
   sheet.appendRow(values);
+
+  // Auto-ajustar columnas la primera vez
+  if (sheet.getLastRow() === 2) {
+    sheet.autoResizeColumns(1, keys.length);
+  }
 }
 
 function writeHeaders(sheet, data) {
   const headers = Object.keys(data).map(k => friendlyHeader(k));
   sheet.appendRow(headers);
 
-  // Style header row
-  const headerRange = sheet.getRange(1, 1, 1, headers.length);
-  headerRange.setBackground('#003087');
-  headerRange.setFontColor('#ffffff');
-  headerRange.setFontWeight('bold');
-  headerRange.setFontSize(10);
+  const range = sheet.getRange(1, 1, 1, headers.length);
+  range.setBackground('#003087');
+  range.setFontColor('#ffffff');
+  range.setFontWeight('bold');
+  range.setFontSize(10);
   sheet.setFrozenRows(1);
 }
 
 function friendlyHeader(key) {
   const map = {
     timestamp:          'Timestamp',
-    name:               'Student Name',
-    grade:              'Grade',
-    date:               'Test Date',
-    gender:             'Gender',
-    text_order:         'Text Presentation Order',
-    partA_total:        'Part A Total (/50)',
-    partA_literal:      'Part A Literal (/15)',
-    partA_inferential:  'Part A Inferential (/15)',
-    partA_tf:           'Part A T/F (/20)',
-    partA_level:        'Part A Level',
-    text1_score:        'Text 1 Score (/10)',
-    text2_score:        'Text 2 Score (/10)',
-    text3_score:        'Text 3 Score (/10)',
-    text4_score:        'Text 4 Score (/10)',
-    text5_score:        'Text 5 Score (/10)',
-    inclusive_total:    'Inclusive Texts Total',
-    inclusive_avg:      'Inclusive Texts Avg (/10)',
-    traditional_total:  'Traditional Texts Total',
-    traditional_avg:    'Traditional Texts Avg (/10)',
-    partB_d1:           'Part B Dimension 1 (/35)',
-    partB_d2:           'Part B Dimension 2 (/40)',
-    partB_d3:           'Part B Dimension 3 (/35)',
-    partB_total:        'Part B Total (/110)',
-    partB_level:        'Part B Level'
+    name:               'Nombre del estudiante',
+    grade:              'Año / Curso',
+    date:               'Fecha',
+    gender:             'Género',
+    text_order:         'Orden de textos presentados',
+    partA_total:        'Parte A Total (/50)',
+    partA_literal:      'Parte A Literal (/15)',
+    partA_inferential:  'Parte A Inferencial (/15)',
+    partA_tf:           'Parte A V/F (/20)',
+    partA_level:        'Nivel Parte A',
+    text1_score:        'Texto 1 (/10)',
+    text2_score:        'Texto 2 (/10)',
+    text3_score:        'Texto 3 (/10)',
+    text4_score:        'Texto 4 (/10)',
+    text5_score:        'Texto 5 (/10)',
+    inclusive_total:    'Total Lenguaje Inclusivo',
+    inclusive_avg:      'Promedio Inclusivo (/10)',
+    traditional_total:  'Total Lenguaje Tradicional',
+    traditional_avg:    'Promedio Tradicional (/10)',
+    partB_d1:           'Parte B Dimensión 1 (/35)',
+    partB_d2:           'Parte B Dimensión 2 (/40)',
+    partB_d3:           'Parte B Dimensión 3 (/35)',
+    partB_total:        'Parte B Total (/110)',
+    partB_level:        'Nivel Parte B'
   };
   return map[key] || key;
 }
