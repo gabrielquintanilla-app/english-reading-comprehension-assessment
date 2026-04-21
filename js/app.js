@@ -4,7 +4,7 @@
 
 /* ── CONFIG ─────────────────────────────────────────────────── */
 // Paste your Google Apps Script Web App URL here after deployment
-const SHEETS_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwqr3VqtacuFFEh5Z2R9Mfsm1wqDa8XbRJuZ9DyxV57KybefIac9WPN2QzHKArsmESs1Q/exec';
 
 /* ── STATE ───────────────────────────────────────────────────── */
 const state = {
