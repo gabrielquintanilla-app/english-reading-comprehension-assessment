@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Reading Comprehension Assessment</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-logo">
+    <div class="logo-icon">E</div>
+    <div>
+      <div class="header-title">English Reading Comprehension Assessment</div>
+      <div class="header-subtitle">Universidad de Otavalo · Research Instrument</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+      <span id="progress-label"></span>
+    </div>
+  </div>
+</header>
+
+<!-- ══ MAIN ════════════════════════════════════════════════════ -->
+<main>
+
+  <!-- ── SCREEN: WELCOME ──────────────────────────────────────── -->
+  <div id="screen-welcome">
+    <div class="container-sm">
+      <div class="card">
+        <div class="welcome-hero">
+          <div class="welcome-logo">E</div>
+          <h1>English Reading Comprehension Test</h1>
+          <p class="subtitle text-muted">Effects of Inclusive Language on Reading Comprehension</p>
+
+          <div class="welcome-meta">
+            <div class="meta-item">
+              <span class="meta-number">5</span>
+              <span class="meta-label">Reading Passages</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-number">50</span>
+              <span class="meta-label">Part A Questions</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-number">22</span>
+              <span class="meta-label">Part B Items</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-number">~45</span>
+              <span class="meta-label">Minutes</span>
+            </div>
+          </div>
+
+          <div class="welcome-sections">
+            <div class="info-box">
+              <p class="info-box-title">📖 Part A — Reading Comprehension</p>
+              <ul>
+                <li>5 reading passages</li>
+                <li>10 questions per passage</li>
+                <li>Multiple-choice &amp; True/False</li>
+                <li>Maximum score: 50 points</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <p class="info-box-title">📋 Part B — Perception Questionnaire</p>
+              <ul>
+                <li>22 items total</li>
+                <li>Likert scale (1–5)</li>
+                <li>3 dimensions evaluated</li>
+                <li>Maximum score: 110 points</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="notice-box">
+            <strong>Important:</strong> There are no right or wrong answers in Part B.
+            This assessment is for research purposes only. Your responses are confidential
+            and will be used solely to study the effects of language on reading comprehension.
+          </div>
+
+          <button class="btn btn-primary btn-lg" id="btn-start">
+            Begin Assessment &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCREEN: STUDENT INFO ─────────────────────────────────── -->
+  <div id="screen-student-info" hidden>
+    <div class="container-sm">
+      <div class="card">
+        <div class="screen-header">
+          <h2>Student Information</h2>
+          <p class="text-muted">Please fill in your details before starting the test.</p>
+        </div>
+
+        <form id="student-form" onsubmit="return false;">
+          <div class="form-group">
+            <label>Full Name <span class="required">*</span></label>
+            <input type="text" id="field-name" class="form-control"
+              placeholder="Enter your full name" autocomplete="name">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Grade / Course <span class="required">*</span></label>
+              <select id="field-grade" class="form-control">
+                <option value="">Select grade…</option>
+                <option>1st Year Bachillerato</option>
+                <option>2nd Year Bachillerato</option>
+                <option>3rd Year Bachillerato</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Date <span class="required">*</span></label>
+              <input type="date" id="field-date" class="form-control">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Gender Identity <span class="text-muted">(optional)</span></label>
+            <select id="field-gender" class="form-control">
+              <option value="">Prefer not to say</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Non-binary / Third gender</option>
+              <option>Prefer to self-describe</option>
+            </select>
+          </div>
+
+          <div class="notice-box">
+            Gender information is optional and collected only for research purposes.
+            All data is anonymous and confidential.
+          </div>
+
+          <div style="margin-top:24px;">
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="btn-to-instructions">
+              Continue to Instructions &rarr;
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCREEN: INSTRUCTIONS ─────────────────────────────────── -->
+  <div id="screen-instructions" hidden>
+    <div class="container-sm">
+      <div class="card">
+        <div class="screen-header">
+          <h2>Instructions</h2>
+          <p class="text-muted">Read carefully before starting the assessment.</p>
+        </div>
+
+        <div class="instructions-grid">
+          <div class="inst-card">
+            <div class="inst-card-header">
+              <div class="inst-icon blue">📖</div>
+              <h3>Part A — Reading Comprehension</h3>
+            </div>
+            <ul>
+              <li>You will read <strong>5 passages</strong> in sequence.</li>
+              <li>Each passage has <strong>10 questions</strong>.</li>
+              <li>Questions 1–6: Multiple-choice (circle the best answer)</li>
+              <li>Questions 7–10: True or False</li>
+              <li>You <strong>must answer all questions</strong> in each passage before moving to the next.</li>
+              <li>You may scroll up to re-read the passage at any time.</li>
+            </ul>
+          </div>
+          <div class="inst-card">
+            <div class="inst-card-header">
+              <div class="inst-icon green">📋</div>
+              <h3>Part B — Perception Questionnaire</h3>
+            </div>
+            <ul>
+              <li>22 statements about language and reading.</li>
+              <li>Rate each statement on a scale of <strong>1 to 5</strong>.</li>
+              <li>1 = Strongly Disagree &nbsp;|&nbsp; 5 = Strongly Agree</li>
+              <li>There are <strong>no right or wrong answers</strong>.</li>
+              <li>Answer as honestly as possible based on your experience.</li>
+            </ul>
+          </div>
+        </div>
+
+        <table class="scoring-table">
+          <thead>
+            <tr>
+              <th>Section</th>
+              <th>Items</th>
+              <th>Points</th>
+              <th>Max Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Multiple Choice (6 per passage)</td>
+              <td>30 total</td>
+              <td>1 each</td>
+              <td>30 pts</td>
+            </tr>
+            <tr>
+              <td>True / False (4 per passage)</td>
+              <td>20 total</td>
+              <td>1 each</td>
+              <td>20 pts</td>
+            </tr>
+            <tr>
+              <td><strong>Part A Total</strong></td>
+              <td>50 items</td>
+              <td>—</td>
+              <td><strong>50 pts</strong></td>
+            </tr>
+            <tr>
+              <td>Part B Questionnaire</td>
+              <td>22 items</td>
+              <td>1–5 each</td>
+              <td>110 pts</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="important-note">
+          ⚠️ <strong>Important:</strong> Once you move to the next passage, you cannot go back.
+          Take your time reading each text and answer all questions before continuing.
+        </div>
+
+        <div style="margin-top:24px; text-align:center;">
+          <button class="btn btn-primary btn-lg" id="btn-begin-test">
+            Start Part A — Reading Comprehension &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCREEN: READING ───────────────────────────────────────── -->
+  <div id="screen-reading" hidden>
+    <div class="container">
+
+      <div class="reading-header">
+        <div class="reading-header-left">
+          <h2 id="reading-num">Reading Passage 1 of 5</h2>
+          <p class="text-muted" id="reading-topic"></p>
+        </div>
+        <div class="reading-counter" id="reading-dots"></div>
+      </div>
+
+      <div class="reading-layout">
+
+        <!-- Passage -->
+        <div class="reading-panel" id="reading-panel">
+          <p class="passage-label">Reading Passage</p>
+          <div id="passage-text"></div>
+        </div>
+
+        <!-- Questions -->
+        <div class="questions-panel" id="questions-panel">
+          <div class="questions-title">
+            <span>Questions</span>
+            <span class="answer-progress" id="answer-progress"></span>
+          </div>
+          <div id="questions-container"></div>
+          <div class="reading-nav">
+            <button class="btn btn-primary" id="btn-next-passage">Next Reading Passage &rarr;</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCREEN: PART B ────────────────────────────────────────── -->
+  <div id="screen-part-b" hidden>
+    <div class="container-sm">
+      <div class="card">
+        <div class="part-b-header">
+          <h2>Part B — Perception Questionnaire</h2>
+          <p>Rate each statement from 1 to 5 based on your personal experience and opinion.</p>
+        </div>
+
+        <div class="scale-guide">
+          <span class="scale-pill"><span class="scale-num-badge">1</span> Strongly Disagree</span>
+          <span class="scale-pill"><span class="scale-num-badge">2</span> Disagree</span>
+          <span class="scale-pill"><span class="scale-num-badge">3</span> Neither</span>
+          <span class="scale-pill"><span class="scale-num-badge">4</span> Agree</span>
+          <span class="scale-pill"><span class="scale-num-badge">5</span> Strongly Agree</span>
+        </div>
+
+        <div id="part-b-container"></div>
+
+        <p id="part-b-error" class="error-msg" hidden></p>
+
+        <div class="part-b-nav">
+          <button class="btn btn-primary btn-lg" id="btn-submit">
+            Submit Assessment ✓
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCREEN: SUBMITTING ────────────────────────────────────── -->
+  <div id="screen-submitting" hidden>
+    <div class="container-sm">
+      <div class="card">
+        <div class="submitting-center">
+          <div class="spinner"></div>
+          <h2>Saving your results…</h2>
+          <p class="text-muted" id="submit-status">Please wait while we process your answers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCREEN: RESULTS ───────────────────────────────────────── -->
+  <div id="screen-results" hidden>
+    <div class="container">
+
+      <div class="results-header">
+        <h1>Assessment Complete</h1>
+        <p id="res-student-name"></p>
+      </div>
+
+      <!-- Part A summary -->
+      <div class="results-grid">
+        <div class="score-card">
+          <div class="score-card-title">Part A — Reading Comprehension</div>
+          <div class="big-score" id="res-partA-score">— / 50</div>
+          <span class="level-label" id="res-partA-level" style="background:#EEF;color:#003087"></span>
+          <p class="text-muted" style="font-size:13px;" id="res-partA-desc"></p>
+          <div class="score-bar-wrap"><div class="score-bar" id="res-partA-bar" style="width:0%"></div></div>
+
+          <div class="dim-breakdown" style="margin-top:16px;">
+            <div class="dim-item">
+              <div class="dim-item-label">Literal</div>
+              <div class="dim-item-score" id="res-literal">—</div>
+            </div>
+            <div class="dim-item">
+              <div class="dim-item-label">Inferential</div>
+              <div class="dim-item-score" id="res-inferential">—</div>
+            </div>
+            <div class="dim-item">
+              <div class="dim-item-label">True/False</div>
+              <div class="dim-item-score" id="res-tf">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="score-card">
+          <div class="score-card-title">Part B — Perception Questionnaire</div>
+          <div class="big-score" id="res-partB-score">— / 110</div>
+          <span class="level-label" id="res-partB-level" style="background:#EEF;color:#003087"></span>
+          <p class="text-muted" style="font-size:13px;" id="res-partB-desc"></p>
+          <div class="score-bar-wrap"><div class="score-bar" id="res-partB-bar" style="width:0%"></div></div>
+
+          <div class="dim-breakdown" style="margin-top:16px;">
+            <div class="dim-item">
+              <div class="dim-item-label">D1 Perception</div>
+              <div class="dim-item-score" id="res-d1">—</div>
+            </div>
+            <div class="dim-item">
+              <div class="dim-item-label">D2 Comprehension</div>
+              <div class="dim-item-score" id="res-d2">—</div>
+            </div>
+            <div class="dim-item">
+              <div class="dim-item-label">D3 Attitudes</div>
+              <div class="dim-item-score" id="res-d3">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Language comparison -->
+      <div class="comparison-card">
+        <div class="comparison-title">Language Type Comparison (Avg. score out of 10)</div>
+        <div class="comparison-row">
+          <div class="comp-label"><span class="type-badge type-inclusive">Inclusive</span></div>
+          <div class="comp-bar-wrap"><div class="comp-bar inc" id="res-inc-bar" style="width:0%"></div></div>
+          <div class="comp-score" id="res-inclusive-avg">—</div>
+        </div>
+        <div class="comparison-row">
+          <div class="comp-label"><span class="type-badge type-traditional">Traditional</span></div>
+          <div class="comp-bar-wrap"><div class="comp-bar tra" id="res-tra-bar" style="width:0%"></div></div>
+          <div class="comp-score" id="res-traditional-avg">—</div>
+        </div>
+      </div>
+
+      <!-- Per-text breakdown -->
+      <div class="results-table-wrap">
+        <div class="results-table-title">Performance by Reading Passage</div>
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Passage</th>
+              <th>Topic</th>
+              <th>Language</th>
+              <th>Literal</th>
+              <th>Inferential</th>
+              <th>T/F</th>
+              <th>Score</th>
+              <th>Level</th>
+            </tr>
+          </thead>
+          <tbody id="res-text-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn btn-outline" id="btn-download">⬇ Download Results (CSV)</button>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- ══ FOOTER ═══════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  Research Instrument — Effects of Inclusive Language on Reading Comprehension &nbsp;|&nbsp;
+  Universidad de Otavalo &nbsp;|&nbsp; Bachillerato Level
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
